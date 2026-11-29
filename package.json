@@ -1,0 +1,19 @@
+{
+  "name": "world-feed-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A curated global discovery universe for public stories and conversations.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "rss-parser": "^3.13.0",
+    "three": "^0.174.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
