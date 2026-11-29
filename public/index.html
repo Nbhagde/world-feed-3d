@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0c14">
+  <meta name="description" content="Explore a global universe of stories, ideas and conversations in WORLD FEED 3D.">
+  <title>WORLD FEED 3D — Explore the signal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+    { "imports": { "three": "/node_modules/three/build/three.module.js" } }
+  </script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="World Feed 3D home">
+        <span class="brand-mark">W</span>
+        <span>WORLD<span class="brand-light">FEED</span><small>GLOBAL DISCOVERY SYSTEM</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#stream">Explore</a><a href="#about">About</a><a href="https://github.com/Nbhagde/world-feed-3d" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="live-indicator"><i></i> LIVE SIGNAL</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE WORLD, IN MOTION</div>
+          <h1>Explore<br><em>the signal.</em></h1>
+          <p class="hero-text">A living constellation of ideas, discoveries and conversations — gathered from across the open web.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#stream">ENTER THE FEED <span>↘</span></a>
+            <a class="quiet-link" href="#about">How it works <span>↗</span></a>
+          </div>
+          <div class="hero-meta"><span><b>15</b> CURATED SOURCES</span><i class="meta-divider"></i><span><b>GLOBAL</b> BY DESIGN</span><i class="meta-divider"></i><span>UPDATED <b>LIVE</b></span></div>
+        </div>
+        <div class="planet-stage" aria-label="Animated 3D globe visualization">
+          <div class="stage-grid"></div><div class="orbit"></div><div class="orbit orbit-two"></div>
+          <div id="globe" class="globe-mount"></div>
+          <div class="planet-label label-top"><i class="label-dot"></i>GLOBAL NETWORK / 01</div>
+          <div class="planet-label label-bottom">SIGNAL STRENGTH <span>● ACTIVE</span></div>
+          <div class="float-tag tag-left"><span>✳</span> WORLD / CULTURE / IDEAS</div>
+          <div class="float-tag tag-right"><span>↗</span> 360° PERSPECTIVE</div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Topics">
+        <div class="ticker-track"><span>WORLD</span><b>✳</b><span>TECHNOLOGY</span><b>✳</b><span>SCIENCE</span><b>✳</b><span>CULTURE</span><b>✳</b><span>TRAVEL</span><b>✳</b><span>IDEAS</span><b>✳</b><span>DISCOVERY</span><b>✳</b><span>WORLD</span></div>
+      </section>
+
+      <section class="stream-section" id="stream">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> OPEN WEB / LIVE STREAM</div><h2>Signals from <em>everywhere.</em></h2><p class="section-sub">A curated window into what the world is publishing right now.</p></div>
+          <div class="feed-status"><i class="status-pulse"></i> <span id="statusText">CONNECTING TO SOURCES</span></div>
+        </div>
+        <div class="control-bar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search stories, sources, topics..." autocomplete="off"><kbd>/</kbd></label>
+          <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+          <select id="sourceFilter" aria-label="Filter by source"><option value="">All publishers</option></select>
+          <button class="shuffle-button" id="shuffleButton" type="button">⤨ Shuffle discovery</button>
+        </div>
+        <div class="feed-layout">
+          <aside class="sidebar">
+            <div class="eyebrow side-title">DISCOVERY MODE</div>
+            <button class="side-link selected" data-category=""><span>✳</span> All signals <small>ALL</small></button>
+            <button class="side-link" data-category="World"><span>◎</span> World <small>01</small></button>
+            <button class="side-link" data-category="Technology"><span>⌘</span> Technology <small>02</small></button>
+            <button class="side-link" data-category="Science"><span>⚛</span> Science <small>03</small></button>
+            <button class="side-link" data-category="Art & Culture"><span>◈</span> Culture <small>04</small></button>
+            <button class="side-link" data-category="Travel"><span>⌁</span> Travel <small>05</small></button>
+            <button class="side-link" data-category="Gaming"><span>◇</span> Gaming <small>06</small></button>
+            <button class="side-link" data-category="Food"><span>◉</span> Food <small>07</small></button>
+            <button class="side-link" data-category="Photography"><span>▧</span> Photography <small>08</small></button>
+            <div class="side-note"><div class="note-orb">✳</div><b>Follow the signal.</b><p>Ideas travel. Curiosity connects them. Explore beyond your usual orbit.</p></div>
+            <div class="source-count"><i class="source-count-dot"></i> <span id="sourceCount">0 SOURCES ONLINE</span></div>
+          </aside>
+          <div class="feed-main">
+            <div class="feed-topline"><span id="resultCount">LOADING STORIES</span><span id="updatedAt">WAITING FOR FIRST SYNC</span></div>
+            <div class="feed-grid" id="feedGrid"><div class="loading-card"><div class="loader"></div>Mapping the signal...</div></div>
+            <div class="load-more-wrap"><button id="loadMoreButton" class="load-more" type="button" hidden>Load more signals ↓</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="manifesto" id="about">
+        <div class="manifesto-orbit">✳</div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> A DIFFERENT POINT OF VIEW</div>
+        <h2>The world is<br><em>more connected.</em></h2>
+        <p>World Feed 3D brings public feeds into one thoughtfully designed discovery space. Browse by topic, search across publishers, or shuffle your way into something unexpected. Every story leads back to its original source.</p>
+        <div class="manifesto-foot"><span>BUILT FOR CURIOSITY</span><span>OPEN WEB / OPEN MINDS</span><span>WORLD FEED 3D © 2026</span></div>
+      </section>
+    </main>
+    <footer><div class="footer-brand"><span class="brand-mark">W</span> WORLD FEED 3D</div><span>Independent discovery. Original sources.</span><a href="https://github.com/Nbhagde/world-feed-3d" target="_blank" rel="noopener noreferrer">OPEN SOURCE ↗</a></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
