@@ -33,12 +33,12 @@ const SOURCES = [
 let cache = { at: 0, items: [], sources: [] };
 
 function stripHtml(input = "") {
-  return String(input).replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+  return String(input).replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
-    .replace(/\\s+/g, " ").trim();
+    .replace(/\s+/g, " ").trim();
 }
 function safeUrl(value) {
   try {
@@ -83,7 +83,7 @@ async function refreshCache(force = false) {
   const items = [];
   for (const result of results) {
     for (const item of result.items) {
-      const key = item.url.split("#")[0].replace(/\\/$/, "");
+      const key = item.url.split("#")[0].replace(/\/$/, "");
       if (!seen.has(key)) { seen.add(key); items.push(item); }
     }
   }
